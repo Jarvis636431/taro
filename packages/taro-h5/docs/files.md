@@ -62,3 +62,10 @@ ZIP paths are checked before decompression. Absolute paths, Windows paths and
 `..` entries fail; decompressed ZIP/Brotli output is bounded at 4 MiB. ZIP
 extraction commits all files together, so failure does not expose a partial tree.
 No file content is sent to a document conversion service.
+
+## saveFileToDisk interoperability
+
+The download API also accepts persistent data URLs registered by this H5 file
+store. Missing/deleted files and unregistered data URLs are rejected. Existing
+same-origin HTTP(S) and Blob URL behavior is retained. Success only indicates
+that the browser download was requested, not that the user saved it.

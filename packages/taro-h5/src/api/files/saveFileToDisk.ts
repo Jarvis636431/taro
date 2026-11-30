@@ -2,6 +2,7 @@ import Taro from '@tarojs/api'
 
 import { createDownload, shouldBeObject } from '../../utils'
 import { MethodHandler } from '../../utils/handler'
+import { entry, load } from './store'
 
 export const saveFileToDisk: typeof Taro.saveFileToDisk = async options => {
   const name = 'saveFileToDisk'
@@ -16,7 +17,12 @@ export const saveFileToDisk: typeof Taro.saveFileToDisk = async options => {
 
   try {
     const url = new URL(filePath, document.baseURI)
-    if (url.protocol !== 'blob:' &&
+    const savedDataUrl = url.protocol === 'data:' && filePath.includes('#taro-saved-')
+    if (savedDataUrl) {
+      const { value } = entry(load(), filePath, false)
+      if (value.savedUrl !== filePath) throw new Error('file is not a saved H5 file')
+    }
+    if (!savedDataUrl && url.protocol !== 'blob:' &&
       ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.origin !== window.location.origin)) {
       throw new Error('filePath must be a same-origin HTTP(S) URL or a Blob URL')
     }
