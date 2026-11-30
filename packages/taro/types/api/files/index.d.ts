@@ -1398,7 +1398,7 @@ declare module '../../index' {
     removeSavedFile(option: removeSavedFile.Option): Promise<TaroGeneral.CallbackResult>
 
     /** 新开页面打开文档，支持格式
-     * @supported weapp, alipay, swan, jd, qq, tt
+     * @supported h5, weapp, alipay, swan, jd, qq, tt
      * @example
      * ```tsx
      * Taro.downloadFile({

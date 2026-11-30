@@ -62,3 +62,19 @@ ZIP paths are checked before decompression. Absolute paths, Windows paths and
 `..` entries fail; decompressed ZIP/Brotli output is bounded at 4 MiB. ZIP
 extraction commits all files together, so failure does not expose a partial tree.
 No file content is sent to a document conversion service.
+
+## openDocument
+
+The H5 implementation previews PDF files in a local browser iframe. The browser
+must have PDF viewing enabled. Office formats (Word, Excel and PowerPoint) fail
+explicitly; no file is uploaded to a third-party viewer. PDF input is checked
+for its header and previewed with `application/pdf` MIME type. Sources can be
+saved data URLs, virtual paths, Blob URLs or same-origin HTTP(S) URLs.
+
+`showMenu: true` adds a local download action. Browser PDF viewer chrome may also
+expose its own controls; `showMenu: false` cannot disable native viewer menus.
+Success means the validated PDF was handed to the browser preview, not that the
+browser has finished rendering every page. A close button, Escape in the parent
+view, navigation or a replacement preview disposes the object URL and restores
+background inert state. Keyboard events inside the browser PDF viewer itself
+are controlled by that viewer. Closing normally also restores the prior focus.
