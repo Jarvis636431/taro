@@ -1,8 +1,8 @@
 import { temporarilyNotSupport } from '../../utils'
 
 // 文件
+export { saveFile } from './saveFile'
 export * from './saveFileToDisk'
-export const saveFile = /* @__PURE__ */ temporarilyNotSupport('saveFile')
 export const removeSavedFile = /* @__PURE__ */ temporarilyNotSupport('removeSavedFile')
 export const openDocument = /* @__PURE__ */ temporarilyNotSupport('openDocument')
 export const getSavedFileList = /* @__PURE__ */ temporarilyNotSupport('getSavedFileList')

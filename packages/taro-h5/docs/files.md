@@ -62,3 +62,7 @@ ZIP paths are checked before decompression. Absolute paths, Windows paths and
 `..` entries fail; decompressed ZIP/Brotli output is bounded at 4 MiB. ZIP
 extraction commits all files together, so failure does not expose a partial tree.
 No file content is sent to a document conversion service.
+
+## saveFile
+
+The top-level `Taro.saveFile` shares the manager storage and move semantics. Its Promise and callbacks report success only after the localStorage snapshot is persisted.
