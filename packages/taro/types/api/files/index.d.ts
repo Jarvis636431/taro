@@ -1419,7 +1419,7 @@ declare module '../../index' {
     openDocument(option: openDocument.Option): Promise<TaroGeneral.CallbackResult>
 
     /** 获取本地已保存的文件列表
-     * @supported weapp, alipay, swan, jd, qq, tt, rn
+     * @supported h5, weapp, alipay, swan, jd, qq, tt, rn
      * @example
      * ```tsx
      * Taro.getSavedFileList({
