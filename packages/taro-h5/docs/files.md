@@ -62,3 +62,7 @@ ZIP paths are checked before decompression. Absolute paths, Windows paths and
 `..` entries fail; decompressed ZIP/Brotli output is bounded at 4 MiB. ZIP
 extraction commits all files together, so failure does not expose a partial tree.
 No file content is sent to a document conversion service.
+
+## removeSavedFile
+
+The top-level `Taro.removeSavedFile` deletes saved content and metadata. It rejects ordinary unsaved virtual files; use the manager unlink method for those.

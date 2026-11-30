@@ -1377,7 +1377,7 @@ declare module '../../index' {
     saveFile(option: saveFile.Option): Promise<saveFile.SuccessCallbackResult | saveFile.FailCallbackResult>
 
     /** 删除该小程序下已保存的本地缓存文件
-     * @supported weapp, rn, tt
+     * @supported h5, weapp, rn, tt
      * @example
      * ```tsx
      * Taro.getSavedFileList({
